@@ -100,6 +100,7 @@ in
       "claude"
       "chatgpt"
       "codex"
+      "lm-studio"
       "brave-browser"
       "google-chrome"
       "notion"
