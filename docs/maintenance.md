@@ -12,7 +12,8 @@ Use the [README](../README.md) for rebuild commands and [Philosophy](philosophy.
 | Homebrew formula, cask or tap | `configuration.nix` |
 | macOS preference | `system.defaults` in `configuration.nix` |
 | Shared zsh, aliases or Starship prompt | `programs.*` in `shared/home.nix` |
-| Authored dotfile | `home/`, with a link in `shared/home.nix` or `home.nix` |
+| Authored dotfile | `home/`, linked in `shared/home.nix` or `home.nix`; see [Linked config files](linked-config.md) |
+| Rex | Settings-window choices: `com.superlogical.rex` in `configuration.nix`. Recorded shortcuts: `home/Library/Application Support/com.superlogical.rex/Shortcuts/`. Lua config, including the pane resize mode: `home/.config/rex/init.lua` |
 | Claude/Codex instructions | `home/AGENTS.md` |
 | Claude Code and Codex restrictions | See [Agent security](agent-security.md) |
 | Brave/Chrome extensions | `browserExtensions` in `home.nix` |
@@ -21,21 +22,15 @@ Use the [README](../README.md) for rebuild commands and [Philosophy](philosophy.
 ## Day-to-day changes
 
 - Add Homebrew software to the declaration and rebuild; do not soften `zap` to preserve ad-hoc installations.
-- Rebuild after changing a `.nix` file. Linked dotfile edits need no Nix rebuild, though the application may require a reload.
+- Rebuild after changing a `.nix` file. Edits to [linked files](linked-config.md) don't need one.
 - Commit `flake.lock` when an intentional dependency update changes it, and `home/.config/nvim/lazy-lock.json` after plugin updates. Review the resulting diff.
 - Edit agent policy in `home/AGENTS.md`; the Claude and Codex destinations are links.
 - Keep credentials, environment secrets and session exports outside the tracked configuration. `.env.example` is allowed for placeholders only.
 
-## Linking rules
-
-The Mac rebuild links the checkout at `~/configs`; the Pi uses `~/nix-configs`. Each script refuses to replace an existing ordinary file or directory at that path unless it is the checkout itself. Existing symlinks are refreshed.
-
-Shared links resolve through the `configsLink` argument. Karabiner and Rex's shortcuts folder are the directory-link exceptions: their `.gitignore` files admit only `karabiner.json` or `shortcuts.json`, plus `.gitignore`. Other Rex Settings choices are app preferences, set in `configuration.nix`; Rex's Lua config, including the pane resize mode, is `home/.config/rex/init.lua`.
-
 ## Machine identity
 
 - `user = "main"` in `flake.nix` supplies the username to both machine configurations. Change it before setup if the account has another name.
-- `macConfigsLink` / `piConfigsLink` in `flake.nix` must match `CONFIGS` in the respective rebuild scripts.
+- Where each machine links the checkout: see [Linked config files](linked-config.md).
 - `darwinConfigurations.mac` matches `#mac` in the Mac rebuild; `homeConfigurations.pi` matches `#pi` in the Pi rebuild.
 - The Mac targets `aarch64-darwin`; the Pi targets `aarch64-linux`. Intel machines need configuration changes.
 - Determinate manages the Nix daemon, so `nix.enable = false` stays in the Mac configuration.

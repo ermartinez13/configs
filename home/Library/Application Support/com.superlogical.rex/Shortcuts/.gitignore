@@ -1,5 +1,4 @@
-# Rex may leave temporary files here while saving shortcuts.
-# Only the shortcuts file and this ignore file belong in version control.
+# See docs/linked-config.md.
 *
 !.gitignore
 !shortcuts.json

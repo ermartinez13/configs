@@ -61,7 +61,7 @@ in
     };
   };
 
-  # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
+  # Linked from the repo; see docs/linked-config.md.
   home.file.".config/nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/.config/nvim";
   # Only Markdown parsers/queries, built by Nix for each platform. Neovim's

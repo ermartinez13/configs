@@ -27,4 +27,4 @@ Connect the Keychron V1 Max and check the Devices tab. Enable **Modify events** 
 | Hyper + [ / ] | Control+Shift+Tab / Control+Tab |
 | Hyper + F | Command+Control+F (fullscreen) |
 
-Edit the JSON directly or use Karabiner's settings and review the Git diff. The whole config directory is linked for change detection, but its `.gitignore` excludes runtime state and admits only the JSON and ignore file.
+Edit the JSON directly or use Karabiner's settings and review the Git diff. For how the config folder is linked into place, see [Linked config files](linked-config.md).

@@ -16,9 +16,7 @@ This does not manage every byte on the machine. App permissions, account sign-in
 
 ## Live configuration, local runtime state
 
-Authored files under `home/` are linked into place with `mkOutOfStoreSymlink`. Editing the checkout changes what the application reads without a Nix rebuild; an application may still need to reload its configuration.
-
-Track authored configuration, not sessions, caches, credentials or authentication. Link an individual config file when a tool writes runtime state beside it. Karabiner needs a directory link for change detection; its directory has an allowlist-style `.gitignore` to exclude runtime files.
+Track authored configuration, not sessions, caches, credentials or authentication. Authored files are linked into place so edits apply without a rebuild; [Linked config files](linked-config.md) explains how.
 
 Credentials stay on each machine. Ignore rules reduce accidental commits but do not remove tracked files or guarantee that a secret cannot be committed.
 

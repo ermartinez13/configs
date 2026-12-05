@@ -24,7 +24,7 @@ These roles are grounded in [flake.nix](../flake.nix), [configuration.nix](../co
 | Nix store | The `/nix/store` paths containing Nix-managed packages and build outputs. These are treated as immutable; mutable application data belongs elsewhere. |
 | Generation | A saved Nix profile/configuration version that can support rollback while retained. It does not snapshot the whole machine or the contents of live dotfiles. |
 | Garbage collection | Removing unreferenced Nix store objects. The Pi schedules weekly cleanup with `--delete-older-than 30d`, trading retained history for disk space. Referenced paths remain protected. |
-| Out-of-store symlink | A managed link to a file outside the Nix store. Here it points into the checkout, so authored configuration stays editable without rebuilding. |
+| Out-of-store symlink | A managed link to a file outside the Nix store. Here it points into the checkout, so authored configuration stays editable without rebuilding. See [Linked config files](linked-config.md). |
 | Runtime state | Data produced while a tool runs: sessions, caches, downloaded runtimes and authentication. It stays local rather than becoming authored configuration in Git. |
 | Homebrew | The Mac package manager used here for GUI apps and selected tools distributed through taps. A formula usually supplies a CLI/library; a cask commonly supplies an application; a tap adds a package catalog. |
 | nix-homebrew | The integration that provisions Homebrew. nix-darwin's separate `homebrew` options declare formulae, casks, taps and activation behavior. |

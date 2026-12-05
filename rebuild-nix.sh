@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+# See docs/linked-config.md.
 CONFIGS="$HOME/configs"
 if [[ ! -L "$CONFIGS" && -e "$CONFIGS" ]]; then
   if [[ ! "$CONFIGS" -ef "$DIR" ]]; then

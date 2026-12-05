@@ -32,12 +32,9 @@ in
     extensions = browserExtensions;
   };
 
-  # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
-  # Karabiner requires a directory symlink to watch atomic JSON replacements.
-  # Its runtime files are ignored by home/.config/karabiner/.gitignore.
+  # Linked from the repo; see docs/linked-config.md.
   home.file.".config/karabiner".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/.config/karabiner";
-  # Rex saves shortcuts recorded in its Settings here; a directory link for the same reason.
   home.file."Library/Application Support/com.superlogical.rex/Shortcuts".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/Library/Application Support/com.superlogical.rex/Shortcuts";
   home.file.".config/rex/init.lua".source =

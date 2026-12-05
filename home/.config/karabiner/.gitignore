@@ -1,5 +1,4 @@
-# Karabiner writes backups, downloaded assets and machine state beside the config.
-# Only the native configuration and this ignore file belong in version control.
+# See docs/linked-config.md.
 *
 !.gitignore
 !karabiner.json

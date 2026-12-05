@@ -57,7 +57,7 @@ For Docker Sandboxes, follow the separate [Mac/Pi installation guide](docs/docke
 ## Documentation
 
 - [Philosophy](docs/philosophy.md): what belongs in the repo and the limits of reproducibility.
-- [Maintenance](docs/maintenance.md): where changes go, linking rules and machine identity.
+- [Maintenance](docs/maintenance.md): where changes go and machine identity.
 - [Mac setup](docs/mac-setup.md): manual steps after installation.
 - [Pi setup](docs/pi-setup.md): headless operation, authentication and garbage collection.
 - [SSH access](docs/ssh.md): keys and connecting from the Mac.
@@ -65,6 +65,7 @@ For Docker Sandboxes, follow the separate [Mac/Pi installation guide](docs/docke
 - [Node.js](docs/node.md): the baseline runtime and per-project versions.
 - [Neovim](docs/neovim.md): Markdown rendering and raw editing modes.
 - [Docker Sandboxes](docs/docker-sandboxes.md): installation and sign-in.
+- [Linked config files](docs/linked-config.md): how repo files are linked into place, and when a whole folder is.
 - [Agent security](docs/agent-security.md): keeping Claude Code and Codex out of iCloud Drive.
 - [Glossary](docs/glossary.md): the tools and terminology used here.
 

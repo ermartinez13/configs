@@ -24,7 +24,7 @@
       # The one username line to change if this isn't your machine.
       # Set this to the existing account name before running either init script.
       user = "main";
-      # Where each machine links this repo (relative to ~). Must match that machine's rebuild script.
+      # Where each machine links this repo; see docs/linked-config.md.
       macConfigsLink = "configs";
       piConfigsLink = "nix-configs";
     in
