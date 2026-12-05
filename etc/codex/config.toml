@@ -1,5 +1,4 @@
-# Installed as /etc/codex/config.toml, which ranks below ~/.codex/config.toml.
-# Keep these keys out of the user config, or it will override them.
+# See docs/agent-security.md.
 default_permissions = "main"
 
 [approval_policy.granular]

@@ -42,7 +42,7 @@ in
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/Library/Application Support/com.superlogical.rex/Shortcuts";
   home.file.".config/zed/keymap.json".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/.config/zed/keymap.json";
-  # Mac-only: the sandbox and deny rules name /Users/main paths (iCloud Drive).
+  # Claude Code restrictions; see docs/agent-security.md.
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/.claude/settings.json";
 }

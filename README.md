@@ -65,6 +65,7 @@ For Docker Sandboxes, follow the separate [Mac/Pi installation and copying guide
 - [Node.js](docs/node.md): the baseline runtime and per-project versions.
 - [Neovim](docs/neovim.md): Markdown rendering and raw editing modes.
 - [Docker Sandboxes](docs/docker-sandboxes.md): installation and clipboard workarounds.
+- [Agent security](docs/agent-security.md): keeping Claude Code and Codex out of iCloud Drive.
 - [Glossary](docs/glossary.md): the tools and terminology used here.
 
 Based on [kunchenguid/dotfiles](https://github.com/kunchenguid/dotfiles).
