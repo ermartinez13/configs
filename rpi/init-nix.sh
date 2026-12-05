@@ -15,6 +15,6 @@ source "$NIX_PROFILE"
 ZSH_PATH="$HOME/.nix-profile/bin/zsh"
 grep -qxF "$ZSH_PATH" /etc/shells || echo "$ZSH_PATH" | sudo tee -a /etc/shells >/dev/null
 sudo chsh -s "$ZSH_PATH" "$USER"
-# Let user services (the weekly Nix cleanup) run without an SSH session open.
+# Lingering; see "Always-on services" in docs/pi-setup.md.
 sudo loginctl enable-linger "$USER"
 echo "Done. Reconnect over SSH to start using zsh."

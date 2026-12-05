@@ -20,8 +20,7 @@
     nix-direnv.enable = true;
   };
 
-  # Rex's personal server, as a systemd user service the Mac app connects to
-  # over SSH. Lingering (enabled by init-nix.sh) keeps sessions alive after logout.
+  # Rex's server for the Mac app; see "Always-on services" in docs/pi-setup.md.
   services.rex.enable = true;
   # Turns off a reminder only. `rex terminfo setup`, run once by hand, adds the
   # ssh lines it's about to ~/.ssh/config; see docs/pi-setup.md.
