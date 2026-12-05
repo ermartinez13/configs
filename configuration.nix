@@ -44,8 +44,9 @@ in
       "com.apple.Spotlight".EnabledPreferenceRules = [ "Custom.relatedContents" ];
       # Spotlight: Help improve Apple Search (2 = opted out).
       "com.apple.assistant.support"."Search Queries Data Sharing Status" = 2;
-      # Rex Settings: copy selected terminal text, and the terminal font size.
+      # Rex Settings: copy selected terminal text, the terminal font size, and highlight active pane edges.
       "com.superlogical.rex" = {
+        "Workspace.showsActivePaneBorder" = true;
         "Workspace.terminalCopyOnSelect" = true;
         "Workspace.terminalFontPointSize" = 16.0;
       };

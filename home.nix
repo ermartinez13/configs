@@ -40,6 +40,8 @@ in
   # Rex saves shortcuts recorded in its Settings here; a directory link for the same reason.
   home.file."Library/Application Support/com.superlogical.rex/Shortcuts".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/Library/Application Support/com.superlogical.rex/Shortcuts";
+  home.file.".config/rex/init.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${configs}/home/.config/rex/init.lua";
   home.file.".config/zed/keymap.json".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/.config/zed/keymap.json";
   # Claude Code restrictions; see docs/agent-security.md.

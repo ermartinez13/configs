@@ -30,7 +30,7 @@ Use the [README](../README.md) for rebuild commands and [Philosophy](philosophy.
 
 The Mac rebuild links the checkout at `~/configs`; the Pi uses `~/nix-configs`. Each script refuses to replace an existing ordinary file or directory at that path unless it is the checkout itself. Existing symlinks are refreshed.
 
-Shared links resolve through the `configsLink` argument. Karabiner and Rex's shortcuts folder are the directory-link exceptions: their `.gitignore` files admit only `karabiner.json` or `shortcuts.json`, plus `.gitignore`. Other Rex Settings choices are app preferences, set in `configuration.nix`.
+Shared links resolve through the `configsLink` argument. Karabiner and Rex's shortcuts folder are the directory-link exceptions: their `.gitignore` files admit only `karabiner.json` or `shortcuts.json`, plus `.gitignore`. Other Rex Settings choices are app preferences, set in `configuration.nix`; Rex's Lua config, including the pane resize mode, is `home/.config/rex/init.lua`.
 
 ## Machine identity
 
