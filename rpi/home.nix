@@ -23,6 +23,9 @@
   # Rex's personal server, as a systemd user service the Mac app connects to
   # over SSH. Lingering (enabled by init-nix.sh) keeps sessions alive after logout.
   services.rex.enable = true;
+  # Turns off a reminder only. `rex terminfo setup`, run once by hand, adds the
+  # ssh lines it's about to ~/.ssh/config; see docs/pi-setup.md.
+  programs.rex.sshGuard = false;
 
   # Backup to Rex for keeping sessions alive across SSH disconnects.
   programs.tmux.enable = true;
