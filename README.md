@@ -52,7 +52,7 @@ On the Pi, from the repo directory:
 ./rpi/rebuild.sh
 ```
 
-For Docker Sandboxes, follow the separate [Mac/Pi installation and copying guide](docs/docker-sandboxes.md).
+For Docker Sandboxes, follow the separate [Mac/Pi installation guide](docs/docker-sandboxes.md).
 
 ## Documentation
 
@@ -64,7 +64,7 @@ For Docker Sandboxes, follow the separate [Mac/Pi installation and copying guide
 - [Karabiner](docs/karabiner.md): permissions, device setup and shortcuts.
 - [Node.js](docs/node.md): the baseline runtime and per-project versions.
 - [Neovim](docs/neovim.md): Markdown rendering and raw editing modes.
-- [Docker Sandboxes](docs/docker-sandboxes.md): installation and clipboard workarounds.
+- [Docker Sandboxes](docs/docker-sandboxes.md): installation and sign-in.
 - [Agent security](docs/agent-security.md): keeping Claude Code and Codex out of iCloud Drive.
 - [Glossary](docs/glossary.md): the tools and terminology used here.
 
