@@ -44,6 +44,11 @@ in
       "com.apple.Spotlight".EnabledPreferenceRules = [ "Custom.relatedContents" ];
       # Spotlight: Help improve Apple Search (2 = opted out).
       "com.apple.assistant.support"."Search Queries Data Sharing Status" = 2;
+      # Rex Settings: copy selected terminal text, and the terminal font size.
+      "com.superlogical.rex" = {
+        "Workspace.terminalCopyOnSelect" = true;
+        "Workspace.terminalFontPointSize" = 13.0;
+      };
     };
   };
   system.activationScripts.postActivation.text = ''

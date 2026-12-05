@@ -1,0 +1,5 @@
+# Rex may leave temporary files here while saving shortcuts.
+# Only the shortcuts file and this ignore file belong in version control.
+*
+!.gitignore
+!shortcuts.json
