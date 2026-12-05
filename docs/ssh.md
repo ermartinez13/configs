@@ -2,9 +2,11 @@
 
 SSH keys and host configuration are local machine state, not files to commit to this public repo. These steps restore access after a Mac reset; the Pi must already have an SSH server, a reachable address and an account.
 
-## Before starting: use a dedicated WezTerm tab
+## Before starting: use a fresh terminal session
 
-Use a fresh local WezTerm tab **outside herdr** for `ssh-add`, `ssh-copy-id` and subsequent `ssh rpi` connections. Agent and connection errors occurred inside a Mac herdr session and were resolved by using a dedicated tab. A stale `SSH_AUTH_SOCK` may explain `ssh-add: Connection refused`; the separate SSH connection failure was not diagnosed. Retry outside herdr before generating another key.
+Use a freshly started local shell for `ssh-add`, `ssh-copy-id` and subsequent `ssh rpi` connections. Agent and connection errors previously occurred inside a long-lived multiplexer session and were resolved by using a fresh one. A stale `SSH_AUTH_SOCK` may explain `ssh-add: Connection refused`; the separate SSH connection failure was not diagnosed. Retry from a fresh session before generating another key.
+
+Once `ssh rpi` works, add the Pi in Rex with **Add Remote Host…** and `ssh://rpi`. Rex uses the system `ssh`, so the host entry and key below apply to it too.
 
 ## Restore or create a key
 

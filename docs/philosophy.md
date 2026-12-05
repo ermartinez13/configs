@@ -26,7 +26,7 @@ Credentials stay on each machine. Ignore rules reduce accidental commits but do 
 
 Commit `flake.lock` for Nix inputs and `lazy-lock.json` for Neovim plugins. The lock file covers separate Darwin and Linux package inputs; it does not promise identical versions across operating systems.
 
-Homebrew installations and the Pi's vendor-installed Claude Code, Codex and herdr are not pinned by `flake.lock`. Pi rebuilds run the latest vendor installers, and Claude Code can self-update. Reproducibility here means a declared environment with explicit exceptions, not a frozen disk image.
+Homebrew installations and the Pi's vendor-installed Claude Code and Codex are not pinned by `flake.lock`. Pi rebuilds run the latest vendor installers, and Claude Code can self-update. Reproducibility here means a declared environment with explicit exceptions, not a frozen disk image.
 
 ## Shared agent policy and reviewed autonomy
 

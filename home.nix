@@ -33,8 +33,6 @@ in
   };
 
   # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
-  home.file.".config/wezterm".source =
-    config.lib.file.mkOutOfStoreSymlink "${configs}/home/.config/wezterm";
   # Karabiner requires a directory symlink to watch atomic JSON replacements.
   # Its runtime files are ignored by home/.config/karabiner/.gitignore.
   home.file.".config/karabiner".source =

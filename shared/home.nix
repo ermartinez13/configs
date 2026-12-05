@@ -74,9 +74,6 @@ in
     "${pkgs.vimPlugins.nvim-treesitter.queries.markdown}/queries/markdown";
   home.file.".local/share/nvim/site/queries/markdown_inline".source =
     "${pkgs.vimPlugins.nvim-treesitter.queries.markdown_inline}/queries/markdown_inline";
-  # Only the config file: herdr writes session state into ~/.config/herdr.
-  home.file.".config/herdr/config.toml".source =
-    config.lib.file.mkOutOfStoreSymlink "${configs}/home/.config/herdr/config.toml";
 
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${configs}/home/AGENTS.md";

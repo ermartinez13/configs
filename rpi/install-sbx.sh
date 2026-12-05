@@ -30,7 +30,7 @@ if id -nG "$USER" | grep -qw kvm; then
   RELOGIN=""
 else
   sudo usermod -aG kvm "$USER"
-  RELOGIN="  0. Reconnect over SSH (and start a new herdr/tmux server) so the kvm group applies.
+  RELOGIN="  0. Reconnect over SSH (and restart the Rex or tmux server) so the kvm group applies.
 "
 fi
 cat <<MSG

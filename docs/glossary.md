@@ -38,8 +38,7 @@ These roles are grounded in [flake.nix](../flake.nix), [configuration.nix](../co
 | --- | --- |
 | zsh | The interactive shell, with autosuggestions, syntax highlighting, aliases and fnm initialization managed by Home Manager. |
 | Starship | The shell prompt. This config shows the directory, Git state, command duration and prompt character. |
-| WezTerm | The Mac terminal emulator: it renders local terminals and SSH sessions and forwards selected Command shortcuts to herdr. |
-| herdr | The primary terminal/session multiplexer in this setup, with panes, workspaces and an agent panel. The Pi also installs tmux as a backup. |
+| Rex | The terminal and session multiplexer: the Mac app (Homebrew `rex-app`) renders local and remote terminals, and a Rex server keeps sessions alive. The Pi runs its personal server as a systemd user service, which the Mac app reaches over SSH. The Pi also installs tmux as a backup. |
 | Neovim | The default terminal editor (`EDITOR=nvim`), with Lua configuration and plugins managed through lazy.nvim. |
 | Karabiner-Elements | Applies Mac keyboard remappings from the repo's native `home/.config/karabiner/karabiner.json`. The Homebrew cask follows current releases and updates on Mac rebuilds. No separate compiler is used. |
 | Hyper key | The combined Control/Option/Command/Shift modifier produced by holding Caps Lock here. It gives navigation shortcuts a common prefix. |

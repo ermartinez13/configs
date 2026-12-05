@@ -19,9 +19,9 @@ sudo loginctl enable-linger "$USER"
 
 Authenticate Claude Code, Codex and `gh` on the Pi itself. Credentials are not shared from the Mac. Set [Git identity](maintenance.md#machine-identity) separately. Docker Sandboxes has an additional [apt installation and login](docker-sandboxes.md).
 
-The shared CLI tools and dotfiles come from `shared/home.nix`; Pi additions live in `rpi/home.nix`. The prompt has a green/red `🍓 Pi ❯` marker to distinguish remote panes. Herdr is the primary multiplexer, with tmux available as a backup. Direnv with nix-direnv supports approved project environments.
+The shared CLI tools and dotfiles come from `shared/home.nix`; Pi additions live in `rpi/home.nix`. The prompt has a green/red `🍓 Pi ❯` marker to distinguish remote panes. Rex is the primary multiplexer: `services.rex` runs its personal server as a systemd user service, and the Mac app connects with `ssh://rpi`. Home Manager doesn't manage `~/.ssh/config` on the Pi, so run `rex terminfo setup` once to add Rex's SSH fallback there; rebuilds warn about the missing fallback until Home Manager manages that file. Tmux is available as a backup. Direnv with nix-direnv supports approved project environments.
 
-Claude Code, Codex and herdr are installed with vendor installers during rebuilds. They are not pinned by the lock file. Installer failures produce a warning and can be retried on a later rebuild.
+Claude Code and Codex are installed with vendor installers during rebuilds. They are not pinned by the lock file. Installer failures produce a warning and can be retried on a later rebuild. Rex comes from Superlogical's flake and is pinned by `flake.lock`; update it with `nix flake update rex`.
 
 ## Weekly Nix cleanup
 
@@ -29,7 +29,7 @@ Claude Code, Codex and herdr are installed with vendor installers during rebuild
 
 This reduces rollback history; the 30-day threshold is not a guarantee of exactly 30 days of available rollbacks. Do not assume every previously used project development environment remains available: protection depends on live references and GC roots.
 
-Cleanup concerns the Nix store and eligible profile history. It does not delete the checkout, project files or vendor-installed harnesses under `~/.local/bin`. Lingering allows the systemd user services to run without an open SSH session. A powered-off machine cannot run cleanup; no missed-run catch-up guarantee is asserted here.
+Cleanup concerns the Nix store and eligible profile history. It does not delete the checkout, project files or vendor-installed harnesses under `~/.local/bin`. Lingering allows the systemd user services, including the Rex server, to run without an open SSH session. A powered-off machine cannot run cleanup; no missed-run catch-up guarantee is asserted here.
 
 Inspect the timer and recent runs on the Pi:
 

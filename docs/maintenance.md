@@ -31,7 +31,7 @@ Use the [README](../README.md) for rebuild commands and [Philosophy](philosophy.
 
 The Mac rebuild links the checkout at `~/configs`; the Pi uses `~/nix-configs`. Each script refuses to replace an existing ordinary file or directory at that path unless it is the checkout itself. Existing symlinks are refreshed.
 
-Shared links resolve through the `configsLink` argument. Link only `~/.config/herdr/config.toml`, because herdr owns the surrounding session state. Karabiner is the directory-link exception: its `.gitignore` admits only `karabiner.json` and `.gitignore`.
+Shared links resolve through the `configsLink` argument. Karabiner is the directory-link exception: its `.gitignore` admits only `karabiner.json` and `.gitignore`.
 
 ## Machine identity
 

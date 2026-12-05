@@ -14,9 +14,12 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+
+    # Superlogical's prebuilt Rex for the Pi; the Mac gets the app from Homebrew.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
-  outputs = inputs@{ self, nix-darwin, nix-homebrew, home-manager, nixpkgs, nixpkgs-linux }:
+  outputs = inputs@{ self, nix-darwin, nix-homebrew, home-manager, nixpkgs, nixpkgs-linux, rex }:
     let
       # The one username line to change if this isn't your machine.
       # Set this to the existing account name before running either init script.
@@ -45,7 +48,7 @@
       homeConfigurations."pi" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs-linux.legacyPackages.aarch64-linux;
         extraSpecialArgs = { inherit user; configsLink = piConfigsLink; };
-        modules = [ ./rpi/home.nix ];
+        modules = [ rex.homeManagerModules.default ./rpi/home.nix ];
       };
     };
 }

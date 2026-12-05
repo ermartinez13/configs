@@ -90,12 +90,11 @@ in
       "docker/tap"
     ];
     brews = [
-      "herdr"
       "can1357/tap/omp"
     ];
     casks = [
       "karabiner-elements"
-      "wezterm"
+      "rex-app"
       "claude-code"
       "claude"
       "chatgpt"

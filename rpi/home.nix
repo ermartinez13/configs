@@ -8,7 +8,7 @@
   targets.genericLinux.enable = true;  # Ubuntu, not NixOS
   programs.home-manager.enable = true; # provides the `home-manager` command
 
-  # Identify the Pi even when its hostname matches the Mac, including in herdr.
+  # Identify the Pi even when its hostname matches the Mac, including in Rex.
   programs.starship.settings.character = {
     success_symbol = lib.mkForce "[🍓 Pi ❯](bold green)";
     error_symbol = lib.mkForce "[🍓 Pi ❯](bold red)";
@@ -20,7 +20,11 @@
     nix-direnv.enable = true;
   };
 
-  # Backup to herdr for keeping sessions alive across SSH disconnects.
+  # Rex's personal server, as a systemd user service the Mac app connects to
+  # over SSH. Lingering (enabled by init-nix.sh) keeps sessions alive after logout.
+  services.rex.enable = true;
+
+  # Backup to Rex for keeping sessions alive across SSH disconnects.
   programs.tmux.enable = true;
 
   # Keep the Nix store from filling the SD card.
@@ -43,6 +47,5 @@
     }
     harness claude   'curl -fsSL https://claude.ai/install.sh | bash'
     harness codex    'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh'
-    harness herdr    'curl -fsSL https://herdr.dev/install.sh | sh'
   '';
 }
