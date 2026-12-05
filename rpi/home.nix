@@ -22,8 +22,7 @@
 
   # Rex's server for the Mac app; see "Always-on services" in docs/pi-setup.md.
   services.rex.enable = true;
-  # Turns off a reminder only. `rex terminfo setup`, run once by hand, adds the
-  # ssh lines it's about to ~/.ssh/config; see docs/pi-setup.md.
+  # See the `rex terminfo setup` step in docs/pi-setup.md.
   programs.rex.sshGuard = false;
 
   # Backup to Rex for keeping sessions alive across SSH disconnects.
@@ -36,8 +35,7 @@
     options = "--delete-older-than 30d";
   };
 
-  # Agent harnesses aren't pinned: each rebuild runs the vendor installers,
-  # which fetch the latest release. Claude Code also self-updates.
+  # Not pinned; see "Pin what can be pinned" in docs/philosophy.md.
   home.sessionPath = [ "$HOME/.local/bin" ];
   home.activation.installHarnesses = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     export PATH="${lib.makeBinPath [ pkgs.curl pkgs.gnutar pkgs.gzip pkgs.unzip ]}:$HOME/.local/bin:/usr/bin:/bin:$PATH"

@@ -63,8 +63,7 @@ in
     /usr/bin/sudo --user=${lib.escapeShellArg user} --set-home \
       /usr/bin/env HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_AUTO_UPDATE=1 \
       ${config.homebrew.prefix}/bin/brew upgrade --cask karabiner-elements
-    # BetterDisplay's CLI talks to the running app in the user's GUI session.
-    # On first setup, open BetterDisplay and rebuild again to apply this setting.
+    # See "Built-in display scaling" in docs/mac-setup.md.
     if [[ -x /Applications/BetterDisplay.app/Contents/MacOS/BetterDisplay ]] \
       && /usr/bin/pgrep -u "$(/usr/bin/id -u -- ${lib.escapeShellArg user})" -x BetterDisplay >/dev/null; then
       /bin/launchctl asuser "$(/usr/bin/id -u -- ${lib.escapeShellArg user})" \

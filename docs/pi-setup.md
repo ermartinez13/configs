@@ -38,7 +38,7 @@ The shared CLI tools and dotfiles come from `shared/home.nix`; Pi additions live
 
 Run `rex terminfo setup` once on the Pi. Rex terminals tell programs they are an `xterm-rex` terminal, a name other machines may not know, and that confuses programs there. The command adds a few lines to `~/.ssh/config` so that `ssh` from a Rex terminal uses a common terminal name instead when the other machine doesn't know Rex's. This repo leaves that file alone because SSH settings stay on each machine, so rebuilds keep the lines. `programs.rex.sshGuard = false` in `rpi/home.nix` only turns off the rebuild reminder to add them; it doesn't add or remove anything.
 
-Claude Code and Codex are installed with vendor installers during rebuilds. They are not pinned by the lock file. Installer failures produce a warning and can be retried on a later rebuild. Rex comes from Superlogical's flake and is pinned by `flake.lock`; update it with `nix flake update rex`.
+Claude Code and Codex are installed by their vendors' installers on each rebuild, so they're [not pinned](philosophy.md#pin-what-can-be-pinned). If an installer fails, the rebuild warns and carries on; the next rebuild tries again. Rex comes from Superlogical's flake and is pinned by `flake.lock`; update it with `nix flake update rex`.
 
 ## Weekly Nix cleanup
 

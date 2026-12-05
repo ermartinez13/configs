@@ -32,9 +32,8 @@ in
     defaultKeymap = "emacs";           # Ctrl-A/E/K line editing, not vi mode
     initContent = ''
       bindkey '^f' autosuggest-accept
-      # Select installed project versions from .node-version / .nvmrc on cd.
+      # fnm and its wrapper; see docs/node.md.
       eval "$(fnm env --use-on-cd --shell zsh)"
-      # fnm changes a symlink; zsh may still cache the Nix node/npm paths.
       fnm() {
         local fnm_status=0
         command fnm "$@" || fnm_status=$?
