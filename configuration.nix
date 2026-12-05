@@ -116,6 +116,7 @@ in
       "spokenly"
       "meetily"
       "obsidian"
+      "ticktick"
     ];
   };
 }
