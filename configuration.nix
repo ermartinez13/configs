@@ -47,7 +47,7 @@ in
       # Rex Settings: copy selected terminal text, and the terminal font size.
       "com.superlogical.rex" = {
         "Workspace.terminalCopyOnSelect" = true;
-        "Workspace.terminalFontPointSize" = 13.0;
+        "Workspace.terminalFontPointSize" = 16.0;
       };
     };
   };
